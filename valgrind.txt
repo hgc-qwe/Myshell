@@ -1,0 +1,122 @@
+~ main* ❯ g++ -g myshell.cpp -o myshell                                10:29:06
+~ main* ❯ valgrind --leak-check=full ./myshell                         10:29:36
+zsh: command not found: valgrind
+~ main* ❯ sudo apt update                                              10:30:14
+[sudo] hgc 的密码： 
+获取:1 https://dl.google.com/linux/chrome/deb stable InRelease [1,825 B]
+获取:2 https://packages.microsoft.com/repos/code stable InRelease [3,590 B]    
+获取:3 https://dl.google.com/linux/chrome/deb stable/main amd64 Packages [1,210 B]
+获取:4 https://packages.microsoft.com/repos/code stable/main amd64 Packages [22.6 kB]
+命中:5 http://archive.ubuntu.com/ubuntu noble InRelease                      
+获取:6 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+获取:7 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+获取:8 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+获取:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,474 kB]
+获取:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,771 kB]
+获取:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [175 kB]
+获取:12 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Components [212 B]
+获取:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1,557 kB]
+获取:14 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [316 kB]
+获取:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [385 kB]
+获取:16 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [237 kB]
+获取:17 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [32.6 kB]
+获取:18 http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [7,044 B]
+获取:19 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+获取:20 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [7,284 B]
+获取:21 http://archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [216 B]
+获取:22 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [10.5 kB]
+获取:23 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [21.5 kB]
+获取:24 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+获取:25 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2,516 kB]
+获取:26 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [582 kB]
+获取:27 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Components [208 B]
+获取:28 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [935 kB]
+获取:29 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [74.2 kB]
+获取:30 http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [20.0 kB]
+获取:31 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [208 B]
+已下载 10.5 MB，耗时 7秒 (1,580 kB/s)                                          
+正在读取软件包列表... 完成
+正在分析软件包的依赖关系树... 完成
+正在读取状态信息... 完成                 
+有 9 个软件包可以升级。请执行 ‘apt list --upgradable’ 来查看它们。
+~ main* 20s ❯ sudo apt install valgrind                                10:31:18
+正在读取软件包列表... 完成
+正在分析软件包的依赖关系树... 完成
+正在读取状态信息... 完成                 
+建议安装：
+  valgrind-dbg valgrind-mpi kcachegrind alleyoop valkyrie
+下列【新】软件包将被安装：
+  valgrind
+升级了 0 个软件包，新安装了 1 个软件包，要卸载 0 个软件包，有 9 个软件包未被升级。
+需要下载 14.9 MB 的归档。
+解压缩后会消耗 78.8 MB 的额外空间。
+获取:1 http://archive.ubuntu.com/ubuntu noble/main amd64 valgrind amd64 1:3.22.0-0ubuntu3 [14.9 MB]
+已下载 14.9 MB，耗时 7秒 (2,209 kB/s)                                          
+正在选中未选择的软件包 valgrind。
+(正在读取数据库 ... 系统当前共安装有 242815 个文件和目录。)
+准备解压 .../valgrind_1%3a3.22.0-0ubuntu3_amd64.deb  ...
+正在解压 valgrind (1:3.22.0-0ubuntu3) ...
+正在设置 valgrind (1:3.22.0-0ubuntu3) ...
+正在处理用于 man-db (2.12.0-4build2) 的触发器 ...
+~ main* 12s ❯ g++ -g myshell.cpp -o myshell                            10:31:54
+~ main* ❯ valgrind --leak-check=full ./myshell                         10:32:08
+==8782== Memcheck, a memory error detector
+==8782== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==8782== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==8782== Command: ./myshell
+==8782== 
+mysh:/home/hgc$ ls
+公共  视频  文档  音乐	leetcode  myshell.cpp
+模板  图片  下载  桌面	myshell   snap
+mysh:/home/hgc$ cd /
+mysh:/$ pwd
+/
+mysh:/$ ls -l
+总计 4194404
+lrwxrwxrwx   1 root root          7  4月 22  2024 bin -> usr/bin
+drwxr-xr-x   2 root root       4096  2月 26  2024 bin.usr-is-merged
+drwxr-xr-x   4 root root       4096  2月 21 10:20 boot
+dr-xr-xr-x   2 root root       4096  8月  6  2025 cdrom
+drwxr-xr-x  21 root root       4900  2月 21 10:17 dev
+drwxr-xr-x 142 root root      12288  2月 21 10:20 etc
+drwxr-xr-x   3 root root       4096 10月 22 03:48 home
+lrwxrwxrwx   1 root root          7  4月 22  2024 lib -> usr/lib
+lrwxrwxrwx   1 root root          9  4月 22  2024 lib64 -> usr/lib64
+drwxr-xr-x   2 root root       4096  4月  8  2024 lib.usr-is-merged
+drwx------   2 root root      16384 10月 22 03:42 lost+found
+drwxr-xr-x   3 root root       4096 10月 22 03:50 media
+drwxr-xr-x   2 root root       4096  8月  6  2025 mnt
+drwxr-xr-x   6 root root       4096  2月  5 18:38 opt
+dr-xr-xr-x 462 root root          0  2月 21 10:17 proc
+drwx------   6 root root       4096  2月  5 18:42 root
+drwxr-xr-x  37 root root        920  2月 21 10:31 run
+lrwxrwxrwx   1 root root          8  4月 22  2024 sbin -> usr/sbin
+drwxr-xr-x   2 root root       4096  3月 31  2024 sbin.usr-is-merged
+drwxr-xr-x  12 root root       4096  8月  6  2025 snap
+drwxr-xr-x   2 root root       4096  8月  6  2025 srv
+-rw-------   1 root root 4294967296 10月 22 03:46 swap.img
+dr-xr-xr-x  13 root root          0  2月 21 10:17 sys
+drwxrwxrwt  19 root root      12288  2月 21 10:32 tmp
+drwxr-xr-x  12 root root       4096  8月  6  2025 usr
+drwxr-xr-x  14 root root       4096 10月 22 03:48 var
+mysh:/$ cd /home/hgc
+mysh:/home/hgc$ echo "test" > test.txt
+mysh:/home/hgc$ cat test.txt
+"test"
+mysh:/home/hgc$ cat /ect/passwd | grep root | wc -l
+cat: /ect/passwd: 没有那个文件或目录
+0
+mysh:/home/hgc$ sleep 1 &
+[8838]
+mysh:/home/hgc$ exit
+==8782== 
+==8782== HEAP SUMMARY:
+==8782==     in use at exit: 0 bytes in 0 blocks
+==8782==   total heap usage: 74 allocs, 74 frees, 79,851 bytes allocated
+==8782== 
+==8782== All heap blocks were freed -- no leaks are possible
+==8782== 
+==8782== For lists of detected and suppressed errors, rerun with: -s
+==8782== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+~ main* 2m 57s ❯                                                       10:35:09
+
